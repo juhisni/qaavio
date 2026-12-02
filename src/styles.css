@@ -166,14 +166,10 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
 
 .hero-contact { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; gap: 28px; align-self: flex-start; padding-block: 10px; border-bottom: 2px solid var(--color-lavender); font-size: 16px; font-weight: 550; }
 .hero-contact:hover { color: var(--color-lavender); }
-
-/* A small system network reflects integration and verification. */
-.hero-network { display: block; width: 180px; height: auto; margin: 24px 0 -16px auto; pointer-events: none; user-select: none; }
 @media (max-width: 899px) {
   .hero-bottom { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; }
   .hero-description { grid-column: 1 / -1; }
   .hero-contact { align-self: center; white-space: nowrap; }
-  .hero-network { width: min(180px, 100%); margin: 0; justify-self: end; }
 }
 @media (max-width: 540px) {
   .hero { padding-block: 40px 48px; }
@@ -184,7 +180,6 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
 }
 @media (min-width: 900px) {
   .hero-description { max-width: 550px; }
-  .hero-network { position: absolute; width: 360px; right: 0; bottom: 48px; margin: 0; }
 }
 
 
@@ -193,7 +188,6 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
 .hero h1 { animation-delay: .08s; }
 .hero-description { animation-delay: .16s; }
 .hero-contact { animation-delay: .24s; }
-.hero-network { animation: hero-arrive .8s .2s ease-out both; }
 .expertise-row { transition: border-color .2s, background-color .2s; }
 .expertise-row .row-number { transition: color .2s, transform .2s; }
 .hero-contact span, .contact-links .text-link span { transition: transform .2s; }
@@ -208,17 +202,3 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
 
 .service-arrive { animation: service-arrive .55s ease-out both; }
 @keyframes service-arrive { from { opacity: .2; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-
-
-/* The four corners settle once, then the brand mark reaches full brightness. */
-.quality-corner { animation: quality-align .75s .35s cubic-bezier(.2, .7, .2, 1) both; }
-.quality-corner-tl { --corner-x: -9px; --corner-y: -9px; }
-.quality-corner-tr { --corner-x: 9px; --corner-y: -9px; animation-delay: .45s; }
-.quality-corner-bl { --corner-x: -9px; --corner-y: 9px; animation-delay: .55s; }
-.quality-corner-br { --corner-x: 9px; --corner-y: 9px; animation-delay: .65s; }
-.quality-q { animation: quality-brighten .65s 1.15s ease-out both; }
-@keyframes quality-align { from { opacity: 0; transform: translate(var(--corner-x), var(--corner-y)); } to { opacity: 1; transform: translate(0, 0); } }
-@keyframes quality-brighten { from { opacity: .3; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .quality-corner, .quality-q { animation: none; opacity: 1; transform: none; }
-}
