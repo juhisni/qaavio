@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+
+# Local preview screenshots
+/review/
+
+# npm logs
+npm-debug.log*
