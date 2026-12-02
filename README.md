@@ -26,13 +26,3 @@ The build checks TypeScript and produces the static website in `dist/`.
 - `public/robots.txt` and `public/sitemap.xml`: production domain.
 
 The header switches languages immediately and saves explicit selections under `qaavio-language` in localStorage. Returning visitors keep their selection; first-time visitors always see Finnish. Browser locale is never consulted. If storage is blocked, switching still works during the current visit. The HTML language, title, description and social metadata follow the selection.
-
-## Cloudflare Pages
-
-Connect the repository with framework preset **Vite**, build command **`npm run build`**, and output directory **`dist`**. Use a supported Node.js version as above. Alternatively upload `dist/` through Pages Direct Upload. Configure `qaavio.fi` as the custom domain. No functions, secrets or backend are required.
-
-## Before publishing
-
-Review the shared company and contact details in `src/content.ts` before publication. The contact section separates the consultant name, personal email, phone and LinkedIn from the company name, business ID, registered domicile and business email. Both languages use the company voice. The consultant name appears only in the contact section. The page order is hero, services, consultant and contact. Confirm the contact email is active.
-
-Both languages share one canonical URL. Finnish metadata is in the initial HTML; English metadata changes in the browser. The shared 1200 x 630 PNG preview is public/social-preview.png and is referenced by Open Graph and Twitter metadata in index.html. It uses Finnish copy, matching the default HTML. Dedicated language URLs can be considered later if multilingual search visibility becomes a priority. No tracking scripts or cookie banner are included.
