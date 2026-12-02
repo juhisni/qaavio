@@ -12,7 +12,6 @@
   --color-dark-muted: #cbd1e4;
   --color-brand-purple: #7c5cff;
   --color-lavender: #b9a7ff;
-  --color-sky: #d6e4ff;
   --font-sans: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
   font-family: var(--font-sans); color: var(--color-text); background: var(--color-background);
   font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
@@ -45,9 +44,6 @@ p { line-height: 1.7; }
 h1 { font-size: clamp(36px, 5.65vw, 74px); font-weight: 450; letter-spacing: -.048em; line-height: 1.09; max-width: 1030px; overflow-wrap: anywhere; margin-top: 30px; }
 .hero-bottom { display: flex; flex-direction: column; gap: 28px; margin-top: 32px; }
 .hero-description { max-width: 550px; font-size: 17px; color: var(--color-text-muted); }
-.button { display: inline-flex; gap: 40px; align-items: center; padding: 16px 23px; font-size: 14px; background: var(--color-accent); color: white; transition: background-color .15s; }
-.button:hover { background: var(--color-accent-hover); }
-.button span { font-size: 21px; line-height: 1; }
 .text-link { display: inline-flex; gap: 18px; align-items: center; font-size: 14px; transition: color .15s; }
 .section { padding-block: 72px; }
 h2 { font-weight: 450; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.18; letter-spacing: -.035em; white-space: pre-line; }
@@ -58,9 +54,8 @@ h2 { font-weight: 450; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.18; l
 .row-number { font-size: 11px; color: var(--color-accent); padding-top: 6px; font-variant-numeric: tabular-nums; }
 h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
 .expertise-row > div { grid-column: 2; }
-.expertise-row p { color: var(--color-text-muted); font-size: 15px; max-width: 510px; }
+.expertise-row p { color: var(--color-text-muted); font-size: 15px; line-height: 1.8; max-width: 510px; }
 .expertise-row h3 { font-size: clamp(22px, 2vw, 25px); font-weight: 550; line-height: 1.3; max-width: 330px; }
-.expertise-row p { line-height: 1.8; }
 .about { background: var(--color-dark); color: var(--color-on-dark); }
 .about .eyebrow { color: var(--color-dark-muted); }
 .about-layout { display: grid; gap: 32px; margin-top: 28px; }
@@ -68,11 +63,8 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
 .about-copy > p { font-size: 16px; color: var(--color-dark-muted); }
 .about-copy > p + p { margin-top: 22px; }
 .contact { background: var(--color-surface); }
-.contact-layout { display: grid; gap: 40px; margin-top: 24px; }
 .contact h2 { font-size: clamp(48px, 5.5vw, 72px); }
 .contact-description { color: var(--color-text-muted); max-width: 475px; margin-top: 22px; font-size: 15px; }
-.email-link { display: inline-flex; align-items: center; gap: 22px; border-bottom: 1px solid var(--color-accent); padding-bottom: 8px; margin-top: 28px; color: var(--color-accent); font-size: clamp(21px, 3vw, 29px); letter-spacing: -.035em; }
-.email-link:hover { color: var(--color-accent-hover); }
 .footer { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-block: 25px; font-size: 11px; color: var(--color-text-muted); }
 .footer p:first-child { color: var(--color-text); font-weight: 600; }
 .footer p:last-child { margin-left: auto; }
@@ -93,7 +85,6 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
   .expertise-row { grid-template-columns: 45px 1fr 1.15fr; gap: 24px; padding-block: 32px; }
   .expertise-row > div { grid-column: auto; }
   .about-layout { grid-template-columns: 1fr 1.15fr; gap: 80px; }
-  .contact-layout { grid-template-columns: 1.15fr 1fr; gap: 80px; align-items: end; }
   .footer { padding-block: 28px; gap: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -101,7 +92,7 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* Qaavio brand: flat midnight surfaces, purple details and precise circular lines. */
+/* Qaavio brand surfaces, typography and purple details. */
 @font-face {
   font-family: 'Inter';
   src: url('/fonts/InterVariable.woff2') format('woff2');
@@ -131,7 +122,6 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
 .hero h1 { font-weight: 520; max-width: 990px; }
 .hero-title-line { display: block; }
 .hero-description { color: var(--color-dark-muted); }
-.hero .text-link:hover { color: var(--color-lavender); }
 .about { position: relative; overflow: hidden; }
 .contact { position: relative; overflow: hidden; }
 @media (max-width: 599px) {
@@ -141,15 +131,13 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
 .about-copy p.about-introduction { color: var(--color-on-dark); font-size: 19px; line-height: 1.55; }
 .contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .contact-links .text-link { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
-.contact-links .email-link { margin-top: 0; }
 .contact-field-label { font-size: 13px; color: var(--color-text-muted); }
 @media (min-width: 900px) {
 
   .contact-links { padding-bottom: 6px; }
 }
 .contact-person-name { font-size: 18px; font-weight: 600; }
-.contact-role { font-size: 12px; color: var(--color-text-muted); }
-.contact-role { margin-top: 4px; }
+.contact-role { margin-top: 4px; font-size: 12px; color: var(--color-text-muted); }
 .contact h2 { margin-top: 24px; }
 .contact-details { display: grid; gap: 40px; margin-top: 40px; }
 .contact-details h3 { font-size: 14px; font-weight: 600; margin-bottom: 24px; }
@@ -177,9 +165,6 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
   .hero-bottom { margin-top: 24px; gap: 20px; }
   .section { padding-block: 56px; }
   .footer { font-size: 12px; }
-}
-@media (min-width: 900px) {
-  .hero-description { max-width: 550px; }
 }
 
 

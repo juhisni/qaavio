@@ -8,3 +8,17 @@ dist/
 
 # npm logs
 npm-debug.log*
+
+# Local secrets and deployment credentials
+.env
+.env.*
+!.env.example
+/.dev.vars
+/.dev.vars.*
+/.wrangler/
+
+# Editor and operating-system files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
