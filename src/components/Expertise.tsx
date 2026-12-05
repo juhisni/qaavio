@@ -17,6 +17,6 @@ export default function Expertise({ copy }: { copy: SiteContent['expertise'] }) 
   }, []);
   return <section id="expertise" className="section container" aria-labelledby="expertise-title">
     <p className="eyebrow">{copy.label}</p><div className="section-intro"><h2 id="expertise-title">{copy.title}</h2><p>{copy.introduction}</p></div>
-    <div className="expertise-list" ref={listRef}>{copy.items.map((item, index) => <article className="expertise-row" key={index}><span className="row-number" aria-hidden="true">0{index + 1}</span><h3>{item.title}</h3><div><p>{item.description}</p></div></article>)}</div>
+    <div className="expertise-list" ref={listRef}>{copy.items.map((item, index) => <article className="expertise-row" key={index}><span className="row-number" aria-hidden="true">0{index + 1}</span><h3>{item.title}</h3><div>{item.description.split('\n\n').map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}</div></article>)}</div>
   </section>;
 }
