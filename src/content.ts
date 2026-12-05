@@ -13,10 +13,10 @@ export const content: Record<Language, SiteContent> = {
     expertise: {
       label: '01 / Palvelut', title: 'Palvelut', introduction: 'Asiantuntija-apua ohjelmistojen laadun parantamiseen ja kehitystyön sujuvoittamiseen.',
       items: [
-        { title: 'Laadunvarmistuksen suunnittelu', description: 'Suunnittelemme testauksen ja toimintatavat asiakkaan tavoitteiden pohjalta. Näin laatu huomioidaan kehitystyön alusta asti.' },
-        { title: 'Testauksen johtaminen', description: 'Autamme tiimejä organisoimaan testauksen ja viemään sitä eteenpäin. Pidämme tavoitteet selkeinä ja muodostamme kokonaiskuvan ohjelmiston laadusta.' },
-        { title: 'Testaus ja automaatio', description: 'Testaamme ohjelmistojen toimivuutta ja kehitämme tarpeeseen sopivaa testiautomaatiota. Autamme havaitsemaan virheet ja varmistamaan muutosten toimivuuden.' },
-        { title: 'Tekninen asiantuntijatyö', description: 'Selkeytämme vaatimuksia ja autamme löytämään toteutuskelpoisia ratkaisuja. Ratkaisemme teknisiä ongelmia yhdessä tiimien kanssa ja arvioimme vaikutuksia koko ohjelmistoon.' },
+        { title: 'Laadunvarmistuksen arviointi ja suunnittelu', description: 'Arvioimme laadunvarmistuksen kokonaisuutena ja suunnittelemme sen asiakkaan tavoitteiden, ohjelmiston vaatimusten ja riskien pohjalta. Huomioimme testauksen lisäksi kehitystyön käytännöt, vastuut ja tekniset edellytykset. Tunnistamme jatkuvasti toimintamallin kehityskohteita ja autamme parantamaan käytäntöjä, jotta ne tukevat ohjelmiston laatua koko kehityksen ajan.' },
+        { title: 'Testauksen johtaminen ja koordinointi', description: 'Koordinoimme testauksen etenemistä, ohjaamme testaajien työtä ja kokoamme tulokset ymmärrettäväksi tilannekuvaksi. Nostamme avoimet virheet ja riskit päätöksenteon tueksi.' },
+        { title: 'Ohjelmistotestaus ja testiautomaatio', description: 'Suunnittelemme ja toteutamme testausta eri menetelmillä ja kehityksen eri vaiheissa, ensimmäisistä suunnitelmista valmiin ohjelmiston varmistamiseen. Rakennamme ja kehitämme kattavaa testiautomaatiota. Aloitamme laadun varmistamisen mahdollisimman varhain, jotta puutteet havaitaan ennen niiden etenemistä toteutukseen.' },
+        { title: 'Määrittelyn ja teknisen suunnittelun tuki', description: 'Tarkastelemme ja tarkennamme vaatimuksia, määrittelyjä ja teknistä dokumentaatiota kehitystyön alusta lähtien. Autamme muuttamaan asiakkaan tarpeet toteutuskelpoisiksi ja testattaviksi ratkaisuiksi sekä arvioimme suunnitteluvaihtoehtoja ja muutosten vaikutuksia. Ratkaisemme teknisiä ongelmia tarvittaessa juurisyihin ja lähdekoodiin asti.' },
       ],
     },
     about: { label: '02 / Qaavio', title: 'Asiantuntijamme', introduction: 'Ymmärrämme asiakkaan tarpeet ja ohjelmiston teknisen kokonaisuuden. Siksi pystymme tunnistamaan ongelmia ajoissa ja auttamaan kehitystyötä eteenpäin.', description: 'Asiantuntijallamme on kokemusta laadunvarmistuksen johtamisesta ja käytännön teknisestä työstä. Tämä auttaa viemään suunnitelmia toimiviksi ratkaisuiksi yhdessä asiakkaan tiimien kanssa.' },
@@ -30,10 +30,10 @@ export const content: Record<Language, SiteContent> = {
     expertise: {
       label: '01 / Services', title: 'Services', introduction: 'Expert support to improve software quality and make development run more smoothly.',
       items: [
-        { title: 'Quality Assurance Planning', description: 'We plan testing and establish working practices around your goals, making quality part of development from the start.' },
-        { title: 'Test Leadership', description: 'We help teams organise and manage testing, keeping goals clear and providing an overall picture of software quality.' },
-        { title: 'Testing & Automation', description: 'We test software and develop test automation that fits your needs, helping identify defects and verify that changes work as intended.' },
-        { title: 'Technical Consulting', description: 'We clarify requirements and help find practical technical solutions. We resolve issues with your teams and assess their impact on the software as a whole.' },
+        { title: 'Quality Assurance Assessment & Planning', description: 'We assess quality assurance as a whole and plan it around your goals, software requirements and risks. Alongside testing, we consider development practices, responsibilities and technical prerequisites. We continually identify opportunities to improve ways of working and help refine practices to support software quality throughout development.' },
+        { title: 'Test Leadership & Coordination', description: 'We coordinate testing, guide testers and bring results together into a clear picture of progress and quality. We highlight unresolved defects and risks to support informed decisions.' },
+        { title: 'Software Testing & Test Automation', description: 'We plan and carry out testing using different methods across development stages, from initial plans to verifying the finished software. We build and develop comprehensive test automation. We start quality assurance as early as possible to identify gaps before they reach implementation.' },
+        { title: 'Requirements & Technical Design Support', description: 'We review and refine requirements, specifications and technical documentation from the start of development. We help turn your needs into feasible, testable solutions and assess design options and the impact of changes. We solve technical problems, investigating root causes and source code where needed.' },
       ],
     },
     about: { label: '02 / About Qaavio', title: 'Our consultant', introduction: 'We understand your needs and the wider technical context of your software. This helps us identify issues early and keep development moving forward.', description: 'Our consultant brings experience in quality assurance leadership and hands-on technical work, helping turn plans into working solutions alongside your teams.' },
