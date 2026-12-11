@@ -45,6 +45,8 @@ JS/CSS-gzip-budjetit ja resurssit tarkistetaan testeissä. Mittaa merkittävät 
 
 Cloudflare Pages: tuotantohaara `main`, build `npm run build`, tuloskansio `dist`. GitHub Actions ajaa testit mutta ei itse julkaise. Nykyinen Pagesin Git-integraatio voi julkaista pushista ennen Actions-tulosta; testituloksen pakollisuus vaatii erillisen branch protection-/julkaisuprosessin.
 
+CI käyttää lukittua Playwright-konttikuvaa, jossa selaimet ja Linux-riippuvuudet ovat valmiina. Päivitä `.github/workflows/seo.yml`-tiedoston kuvan versio yhdessä `package-lock.json`-tiedoston `@playwright/test`-version kanssa. Älä lisää erillistä `--with-deps`-asennusta konttiin.
+
 Hyväksytyn julkaisun jälkeen:
 
 1. Tarkista `/` ja `/en/`: 200, oikea kieli ja koko sisältö jo alku-HTML:ssä. Molemmilla oma canonical sekä vastavuoroiset fi/en/x-default-viitteet.
