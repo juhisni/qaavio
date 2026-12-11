@@ -4,7 +4,7 @@ A bilingual website for Qaavio Oy, an independent Finnish consultancy specialisi
 
 ## Development
 
-Requires Node.js 22.12+ (or 20.19+) and npm. Uses React, strict TypeScript, Vite and plain CSS. No component libraries, analytics or backend. The Inter variable font is served locally without third-party font requests.
+Requires Node.js 22.20+ on the Node 22 LTS line and npm. Uses React, strict TypeScript, Vite and plain CSS. No component libraries, analytics or backend. The Inter variable font is served locally without third-party font requests.
 
 ```sh
 npm install
@@ -13,16 +13,25 @@ npm run build
 npm run preview
 ```
 
-The build checks TypeScript and produces the static website in `dist/`.
+The build checks TypeScript and prerenders complete Finnish (`/`) and English (`/en/`) pages into `dist/`. React hydrates the same content in the browser. The preview serves that production build with a local noindex header.
 
 ## Editing
 
 - `src/content.ts`: typed Finnish and English content. Edit both language objects together. Contact information, LinkedIn URL and business ID are in `company` at the top.
 - `src/components/`: Header, Hero, Expertise (services), About, Contact and Footer.
-- `src/App.tsx`: language state and metadata updates. `src/types.ts`: content contract. `src/main.tsx`: entry point.
+- `src/App.tsx`: shared page. `src/types.ts`: content contract. `src/main.tsx`: hydration entry. The URL determines the language; no localStorage preference or browser-language redirect.
 - `src/styles.css`: responsive styles and brand variables in `:root`. The palette follows the supplied brand board: midnight, purple, lavender, sky and cloud. Interactive text uses a darker purple for contrast. Inter matches the brand typography; one locally hosted WOFF2 file uses font-display: swap and a preload. Its OFL license is in public/fonts/OFL.txt.
-- `src/components/Header.tsx`: path-only SVG wordmark in public/qaavio-wordmark-light.svg. The primary version is public/qaavio-wordmark.svg. Letter shapes are fixed outlines, with a consistent gap around the purple Q tail. public/favicon.svg uses the same geometry. These are reconstructions of the brand board; replace with original vector artwork if available.
-- `index.html`: initial Finnish metadata; update this alongside `content.ts` when changing default metadata.
-- `public/robots.txt` and `public/sitemap.xml`: production domain.
+- `src/site.ts`: canonical origin, language URLs, approved SVG wordmark/favicon and sharing image paths. Original logo files remain available; the site uses the approved purple checkmark version.
+- `src/seo.ts`: typed metadata and verified JSON-LD. SEO titles and descriptions live in `content.ts`; `index.html` is the shared template, populated by Vite and the prerender step.
+- `src/entry-server.tsx` and `scripts/build.mjs`: static page generation, sitemap, robots and 404. Do not edit generated `dist/` files.
+- `public/_headers`: static response policies. `scripts/assets/social-preview-en-text.svg`: editable English sharing-image overlay; its exported PNG is in `public/`.
 
-The header switches languages immediately and saves explicit selections under `qaavio-language` in localStorage. Returning visitors keep their selection; first-time visitors always see Finnish. Browser locale is never consulted. If storage is blocked, switching still works during the current visit. The HTML language, title, description and social metadata follow the selection.
+## Checks
+
+```sh
+npm run check
+npx playwright install chromium
+npm run test:browser
+```
+
+Tests inspect the production build: initial content, metadata, canonical/hreflang, schema, links, sitemap, HTTP routing, accessibility, keyboard use and both languages without JavaScript. No tracking scripts are included. See [SEO maintenance](docs/SEO_MAINTENANCE.md) for technical decisions and post-deployment checks.

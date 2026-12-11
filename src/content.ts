@@ -22,7 +22,7 @@ export const content: Record<Language, SiteContent> = {
     about: { label: '02 / Qaavio', title: 'Asiantuntijamme', introduction: 'Ymmärrämme asiakkaan tarpeet ja ohjelmiston teknisen kokonaisuuden. Siksi pystymme tunnistamaan ongelmia ajoissa ja auttamaan kehitystyötä eteenpäin.', description: 'Asiantuntijamme on työskennellyt ohjelmistojen laadunvarmistuksen parissa vuodesta 2017 lähtien. Testauksen johtaminen ja käytännön tekninen työ ovat tuoneet vahvan pohjan suunnitelmien viemiselle toimiviksi ratkaisuiksi yhdessä asiakkaan tiimien kanssa.' },
     contact: { label: '03 / Yhteystiedot', title: 'Jutellaan.', description: 'Keskustellaan tavoitteistanne ja siitä, miten voimme auttaa kehittämään laadukkaita, tarpeisiinne sopivia ohjelmistoja.', role: 'Perustaja, Seniori QA-konsultti', personHeading: 'Yhteyshenkilö', companyHeading: 'Yrityksen tiedot', domicile: 'Kotipaikka', businessId: 'Y-tunnus', email: 'Sähköposti', phone: 'Puhelin', pending: 'Lisätään myöhemmin' },
     footer: { businessId: 'Y-tunnus', domicile: 'Kotipaikka', pending: 'Lisätään myöhemmin', location: 'Suomi / Finland' },
-    seo: { title: 'Qaavio | Laadunvarmistus ja tekninen konsultointi', description: 'Qaavio Oy tarjoaa asiantuntija-apua ohjelmistojen laadunvarmistukseen, testauksen johtamiseen, automaatioon ja teknisiin ratkaisuihin.' },
+    seo: { title: 'Ohjelmistotestaus ja laadunvarmistus | Qaavio Oy', description: 'Qaavio Oy tarjoaa ohjelmistotestausta, testiautomaatiota ja testauksen johtamista sekä tukea laadunvarmistuksen suunnitteluun, määrittelyyn ja tekniseen suunnitteluun.' },
   },
   en: {
     navigation: { expertise: 'Services', about: 'About Qaavio', contact: 'Contact', label: 'Main navigation', language: 'Website language', skip: 'Skip to content', home: 'Qaavio – home' },
@@ -39,6 +39,6 @@ export const content: Record<Language, SiteContent> = {
     about: { label: '02 / About Qaavio', title: 'Our consultant', introduction: 'We understand your needs and the wider technical context of your software. This helps us identify issues early and keep development moving forward.', description: 'Our consultant has worked in software quality assurance since 2017. Test leadership and hands-on technical work have provided a strong foundation for turning plans into working solutions alongside your teams.' },
     contact: { label: '03 / Contact', title: 'Let’s talk.', description: 'Let’s discuss your goals and how we can help you develop high-quality software that meets your needs.', role: 'Founder, Senior QA consultant', personHeading: 'Your contact', companyHeading: 'Company details', domicile: 'Registered domicile', businessId: 'Business ID', email: 'Email', phone: 'Phone', pending: 'To be added' },
     footer: { businessId: 'Business ID', domicile: 'Registered domicile', pending: 'To be added', location: 'Finland / Suomi' },
-    seo: { title: 'Qaavio | Quality Assurance & Technical Consulting', description: 'Qaavio Oy provides expertise in software quality assurance, test leadership, automation and technical solutions.' },
+    seo: { title: 'Software Testing & QA Consulting | Qaavio Oy', description: 'Qaavio Oy provides software testing, test automation and test leadership, alongside quality assurance planning, requirements review and technical design support.' },
   },
 };

@@ -5,6 +5,8 @@ dist/
 
 # Local preview screenshots
 /review/
+/playwright-report/
+/test-results/
 
 # npm logs
 npm-debug.log*

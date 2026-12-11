@@ -1,0 +1,17 @@
+# Static Cloudflare Pages responses. HTML revalidates; hashed Vite assets are immutable.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The production pages.dev alias is not an additional search result.
+https://qaavio.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.qaavio.pages.dev/*
+  X-Robots-Tag: noindex

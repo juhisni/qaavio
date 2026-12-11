@@ -35,9 +35,10 @@ p { line-height: 1.7; }
 .header nav { display: flex; align-items: center; gap: 30px; margin-left: auto; font-size: 14px; }
 .header nav a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 10px; }
 .header nav a:hover, .text-link:hover { color: var(--color-accent); }
+.language-option { display: inline-flex; align-items: center; gap: 4px; }
 .language-switch { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--color-text-muted); }
-.language-switch button { border: 0; background: none; cursor: pointer; min-width: 44px; min-height: 44px; padding: 12px 6px; color: inherit; }
-.language-switch button[aria-pressed="true"] { color: var(--color-text); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+.language-switch a { display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; cursor: pointer; min-width: 44px; min-height: 44px; padding: 12px 6px; color: inherit; }
+.language-switch a[aria-current="page"] { color: var(--color-text); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
 .hero { padding-block: 56px 64px; }
 .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; line-height: 1.6; }
 .accent-square { display: inline-block; width: 7px; height: 7px; background: var(--color-accent); flex-shrink: 0; }
@@ -107,7 +108,7 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
 .wordmark img { display: block; width: 148px; height: auto; }
 .header nav a:hover { color: var(--color-lavender); }
 .header .language-switch { color: var(--color-dark-muted); }
-.header .language-switch button[aria-pressed="true"] { color: white; }
+.header .language-switch a[aria-current="page"] { color: white; }
 .header :focus-visible, .hero :focus-visible { outline-color: var(--color-lavender); }
 .hero { position: relative; isolation: isolate; color: var(--color-on-dark); }
 .hero-surface { position: relative; isolation: isolate; background: var(--color-dark); overflow: hidden; }

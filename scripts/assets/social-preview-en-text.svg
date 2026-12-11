@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <!-- Overlay on public/social-preview-check-4-long10.png. Logo and arcs stay untouched. -->
+  <rect x="100" y="200" width="660" height="44" fill="#0B102A"/>
+  <rect x="65" y="265" width="740" height="175" fill="#0B102A"/>
+  <text x="106" y="231" font-family="Arial,sans-serif" font-size="18" fill="#B9A7FF">QUALITY ASSURANCE · TECHNICAL CONSULTING</text>
+  <g fill="#F5F7FB" font-family="Arial,sans-serif" font-size="62">
+    <text x="80" y="333">Better software quality.</text>
+    <text x="80" y="415">Smoother development.</text>
+  </g>
+</svg>
