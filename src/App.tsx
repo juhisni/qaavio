@@ -7,8 +7,10 @@ import Expertise from './components/Expertise';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import LandingPage from './components/LandingPage';
+import { labels, pagePaths, type PageKey } from './routes';
 
-export default function App({ language, year }: { language: Language; year: number }) {
+export default function App({ language, year, page = 'home' }: { language: Language; year: number; page?: PageKey }) {
   const copy = content[language];
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -19,10 +21,12 @@ export default function App({ language, year }: { language: Language; year: numb
   }, []);
   return <>
     <a className="skip-link" href="#main">{copy.navigation.skip}</a>
-    <Header copy={copy.navigation} language={language} />
+    <Header copy={copy.navigation} language={language} page={page} />
     <main id="main" tabIndex={-1}>
-      <Hero copy={copy.hero} /><Expertise copy={copy.expertise} /><About copy={copy.about} />
-      <Contact copy={copy.contact} />
-    </main><Footer copy={copy.footer} year={year} />
+      {page === 'home' ? <><Hero copy={copy.hero} /><Expertise copy={copy.expertise} language={language} /><About copy={copy.about} language={language} /><Contact copy={copy.contact} /></> : page === 'contact' ? <Contact copy={copy.contact} standalone language={language} /> : <>
+        <LandingPage language={language} page={page} />
+        <section id="contact" className="contact" aria-labelledby="contact-title"><div className="container section"><p className="eyebrow">{labels[language].contact}</p><h2 id="contact-title">{copy.contact.title}</h2><p className="contact-description">{copy.contact.description}</p><a className="primary-action contact-action" href={pagePaths.contact[language]}><span className="link-label">{copy.hero.primary}</span><span aria-hidden="true">→</span></a></div></section>
+      </>}
+    </main><Footer copy={copy.footer} year={year} language={language} />
   </>;
 }

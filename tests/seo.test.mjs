@@ -6,8 +6,9 @@ import { createServer } from 'vite';
 import { createStaticServer } from '../scripts/serve-static.mjs';
 import { isPreviewBuild, preventIndexing } from '../scripts/preview-policy.mjs';
 
-let vite, server, origin, site, canonicalUrl, getSeo, content, company;
+let vite, server, origin, site, canonicalUrl, getSeo, content, company, allRoutes, pagePaths;
 const pages = new Map();
+const landingPages = new Map();
 const decode = value => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, key, value]) => [key.toLowerCase(), decode(value)]));
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'g'))].map(match => attributes(match[0]));
@@ -19,7 +20,9 @@ before(async () => {
   ({ site, canonicalUrl } = await vite.ssrLoadModule('/src/site.ts'));
   ({ getSeo } = await vite.ssrLoadModule('/src/seo.ts'));
   ({ content, company } = await vite.ssrLoadModule('/src/content.ts'));
+  ({ allRoutes, pagePaths } = await vite.ssrLoadModule('/src/routes.ts'));
   for (const language of site.languages) pages.set(language, await readFile(`dist${site.paths[language]}index.html`, 'utf8'));
+  for (const route of allRoutes) landingPages.set(route.path, await readFile(`dist${route.path}index.html`, 'utf8'));
   server = await createStaticServer();
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   origin = `http://127.0.0.1:${server.address().port}`;
@@ -95,7 +98,7 @@ test('JSON-LD has consistent entities and verified visible service/contact detai
     for (const [i, service] of services.entries()) {
       assert.equal(service.name,content[language].expertise.items[i].title);
       assert.equal(service.provider['@id'],org['@id']);
-      assert.ok(html.includes(`id="${new URL(service.url).hash.slice(1)}"`));
+      assert.ok(landingPages.has(new URL(service.url).pathname));
     }
     const ids=new Set(graph.map(x=>x['@id']));
     const references=JSON.stringify(graph).matchAll(/"@id":"([^"]+)"/g);
@@ -110,7 +113,7 @@ test('sitemap contains exactly the canonical indexable route set without fabrica
   assert.match(xml,/<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
   assert.match(xml,/<\/urlset>\s*$/);
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
-  assert.deepEqual(urls,site.languages.map(canonicalUrl));
+  assert.deepEqual(urls,allRoutes.map(route => canonicalUrl(route.language,route.page)));
   assert.equal(new Set(urls).size,urls.length);
   assert.doesNotMatch(xml,/<lastmod>|<priority>|<changefreq>/);
   for(const url of urls) assert.equal((await fetch(new URL(new URL(url).pathname,origin))).status,200);
@@ -199,10 +202,120 @@ test('Cloudflare preview builds are noindex while main remains indexable', () =>
 
 test('development SPA fallback localizes HTML language and metadata from the original URL', async () => {
   const template=await readFile('index.html','utf8');
-  for(const language of site.languages) {
-    const html=await vite.transformIndexHtml('/index.html',template,`${site.paths[language]}?ref=test`);
-    assert.match(html,new RegExp(`<html lang="${language}">`));
-    assert.equal(meta(html,'description')[0].content,getSeo(language).description);
-    assert.equal(meta(html,'og:url')[0].content,canonicalUrl(language));
+  for(const route of allRoutes) {
+    const html=await vite.transformIndexHtml('/index.html',template,`${route.path}?ref=test`);
+    assert.match(html,new RegExp(`<html lang="${route.language}">`));
+    assert.equal(meta(html,'description')[0].content,getSeo(route.language,route.page).description);
+    assert.equal(meta(html,'og:url')[0].content,canonicalUrl(route.language,route.page));
   }
+});
+
+test('all 16 canonical routes expose distinct, substantive initial content and matching metadata', async () => {
+  const titles = new Set(), descriptions = new Set();
+  assert.equal(allRoutes.length,16);
+  const { serviceContent, overviewContent, consultantContent } = await vite.ssrLoadModule('/src/page-content.ts');
+  for (const route of allRoutes) {
+    const html = landingPages.get(route.path), seo = getSeo(route.language,route.page);
+    const response = await fetch(new URL(route.path,origin));
+    assert.equal(response.status,200,route.path);
+    assert.equal(response.redirected,false,route.path);
+    assert.match(html,new RegExp(`<html lang="${route.language}">`));
+    assert.equal(tags(html,'h1').length,1); assert.equal(tags(html,'main').length,1);
+    assert.equal(text(html.match(/<title>(.*?)<\/title>/s)[1]),seo.title);
+    assert.equal(meta(html,'description')[0].content,seo.description);
+    assert.equal(meta(html,'robots')[0].content,'index, follow, max-image-preview:large');
+    assert.equal(meta(html,'og:url')[0].content,seo.canonical);
+    assert.equal(meta(html,'og:title')[0].content,seo.title);
+    assert.equal(meta(html,'og:description')[0].content,seo.description);
+    assert.equal(meta(html,'twitter:title')[0].content,seo.title);
+    assert.deepEqual(tags(html,'link').filter(x=>x.rel==='canonical'),[{rel:'canonical',href:seo.canonical}]);
+    titles.add(seo.title); descriptions.add(seo.description);
+    assert.doesNotMatch(html,/<!--seo:|Lisätään myöhemmin|To be added|TODO|lorem ipsum/i);
+    if(route.page === 'contact') {
+      assert.ok(text(html).includes(content[route.language].contact.description));
+      for (const value of [company.name,company.person,company.email,company.phone,company.businessId,company.domicile]) assert.ok(text(html).includes(value));
+    } else if(route.page !== 'home') {
+      const copy = route.page === 'services' ? overviewContent[route.language] : route.page === 'consultant' ? consultantContent[route.language] : serviceContent[route.language][route.page];
+      assert.ok(text(html).includes(copy.heading)); assert.ok(text(html).includes(copy.introduction));
+      for (const section of copy.sections) for (const value of [section.title,...section.paragraphs??[],...section.items??[]]) assert.ok(text(html).includes(value),`${route.path}: ${value}`);
+    }
+  }
+  assert.equal(titles.size,16); assert.equal(descriptions.size,16);
+});
+
+test('every page has reciprocal equivalent-language links and reachable local links without JS', async () => {
+  const reached = new Set(['/']);
+  for (const route of allRoutes) {
+    const html = landingPages.get(route.path);
+    const alternates=tags(html,'link').filter(x=>x.rel==='alternate');
+    assert.equal(alternates.length,3);
+    for (const language of site.languages) {
+      assert.ok(alternates.some(x=>x.hreflang===language && x.href===canonicalUrl(language,route.page)));
+      assert.ok(tags(html,'a').some(x=>x.hreflang===language && x.href===pagePaths[route.page][language]));
+    }
+    assert.ok(alternates.some(x=>x.hreflang==='x-default'&&x.href===canonicalUrl('fi',route.page)));
+    const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+    assert.equal(new Set(ids).size,ids.length,route.path);
+    for(const item of [...tags(html,'a'),...tags(html,'img'),...tags(html,'link'),...tags(html,'script')]) {
+      const raw=item.src??item.href;
+      if(!raw||/^(mailto:|tel:)/.test(raw)) continue;
+      const url=new URL(raw,canonicalUrl(route.language,route.page));
+      if(url.origin!==site.origin) continue;
+      const response=await fetch(new URL(url.pathname,origin));
+      assert.equal(response.status,200,`${route.path} -> ${raw}`);
+      if(url.hash) assert.ok((await response.text()).includes(`id="${url.hash.slice(1)}"`),`${route.path} -> ${raw}`);
+    }
+    assert.ok(tags(html,'a').some(x=>x.href===company.companyLinkedinUrl));
+    assert.ok(tags(html,'a').some(x=>x.href===pagePaths.contact[route.language]));
+    if(route.page==='home'||route.page==='contact') {
+      assert.ok(tags(html,'a').some(x=>x.href===`mailto:${company.email}`));
+      assert.ok(tags(html,'a').some(x=>x.href==='tel:+358440681897'));
+    }
+  }
+  // Crawl from the homepage rather than simply asserting inbound-link counts.
+  for (const path of reached) for (const link of tags(landingPages.get(path),'a')) {
+    const url=new URL(link.href,new URL(path,site.origin));
+    if(url.origin===site.origin && landingPages.has(url.pathname)) reached.add(url.pathname);
+  }
+  assert.equal(reached.size,16,'No orphan pages');
+});
+
+test('page entities, stable service IDs and visible breadcrumbs agree across languages', () => {
+  for (const route of allRoutes) {
+    const html=landingPages.get(route.path), graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+    const ids=new Set(graph.map(x=>x['@id']));
+    assert.equal(ids.size,graph.length);
+    for(const [,id] of JSON.stringify(graph).matchAll(/"@id":"([^"]+)"/g)) assert.ok(ids.has(id),id);
+    const org=graph.find(x=>x['@type']==='Organization');
+    assert.equal(org['@id'],'https://qaavio.fi/#organization');
+    assert.deepEqual(org.sameAs,[company.companyLinkedinUrl]);
+    assert.equal(graph.find(x=>x['@type']==='Person')['@id'],'https://qaavio.fi/#founder');
+    const webpage=graph.find(x=>x['@id']===`${canonicalUrl(route.language,route.page)}#webpage`);
+    assert.ok(webpage);
+    if(route.page==='consultant') { assert.equal(webpage['@type'],'AboutPage'); assert.equal(webpage.mainEntity[0]['@id'],'https://qaavio.fi/#founder'); }
+    if(route.page==='services') assert.equal(webpage['@type'],'CollectionPage');
+    if(route.page==='contact') { assert.equal(webpage['@type'],'ContactPage'); assert.equal(webpage.mainEntity[0]['@id'],org['@id']); }
+    const crumbs=graph.find(x=>x['@type']==='BreadcrumbList');
+    if(route.page==='home') { assert.equal(crumbs,undefined); continue; }
+    const visible=html.match(/<nav class="breadcrumbs"[\s\S]*?<\/nav>/)[0];
+    for(const [index,item] of crumbs.itemListElement.entries()) {
+      assert.equal(item.position,index+1); assert.ok(text(visible).includes(item.name));
+      if(index<crumbs.itemListElement.length-1) assert.ok(tags(visible,'a').some(x=>x.href===new URL(item.item).pathname));
+    }
+    assert.equal(crumbs.itemListElement.at(-1).item,webpage.url);
+    assert.equal(webpage.breadcrumb['@id'],crumbs['@id']);
+    const ownService=graph.find(x=>x['@type']==='Service'&&x.url===webpage.url);
+    if(ownService) assert.deepEqual(webpage.mainEntity,[{'@id':ownService['@id']}]);
+    assert.doesNotMatch(JSON.stringify(graph),/aggregateRating|reviewRating|streetAddress|openingHours|priceCurrency/);
+  }
+});
+
+test('nested route aliases preserve queries while unpublished pages remain true 404s', async () => {
+  for(const route of allRoutes) {
+    for(const alias of [route.path === '/' ? '/index.html' : route.path.slice(0,-1),`${route.path}index.html`]) {
+      const response=await fetch(`${origin}${alias}?ref=qa`,{redirect:'manual'});
+      assert.equal(response.status,308,alias); assert.equal(response.headers.get('location'),`${route.path}?ref=qa`);
+    }
+  }
+  for(const path of ['/palvelut/missing/','/en/services/missing/','/artikkelit/','/en/articles/','/asiantuntija/missing/']) assert.equal((await fetch(new URL(path,origin))).status,404,path);
 });

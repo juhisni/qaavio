@@ -1,6 +1,6 @@
 export type Language = 'fi' | 'en';
 export interface SiteContent {
-  navigation: { expertise: string; about: string; contact: string; label: string; language: string; skip: string; home: string };
+  navigation: { label: string; language: string; skip: string; home: string };
   hero: { eyebrow: string; title: string; description: string; primary: string };
   expertise: { label: string; title: string; introduction: string; items: { title: string; description: string }[] };
   about: { label: string; title: string; introduction: string; description: string };

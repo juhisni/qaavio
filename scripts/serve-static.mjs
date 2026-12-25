@@ -12,8 +12,11 @@ export async function createStaticServer({ directory = 'dist', noindex = true } 
     try {
       const url = new URL(req.url, 'http://localhost');
       let pathname = decodeURIComponent(url.pathname);
-      if (pathname === '/en' || pathname === '/index.html' || pathname === '/en/index.html') {
-        res.writeHead(308, { Location: `${pathname === '/index.html' ? '/' : '/en/'}${url.search}` }); res.end(); return;
+      const indexAlias = pathname.endsWith('/index.html') ? pathname.slice(0, -10) : undefined;
+      const directoryAlias = !pathname.endsWith('/') && await stat(resolve(root, `.${pathname}/index.html`)).then(s => s.isFile()).catch(() => false) ? `${pathname}/` : undefined;
+      const normalized = indexAlias ?? directoryAlias;
+      if (normalized && !/(^|\/)\./.test(pathname)) {
+        res.writeHead(308, { Location: `${normalized}${url.search}` }); res.end(); return;
       }
       const file = resolve(root, `.${pathname.endsWith('/') ? `${pathname}index.html` : pathname}`);
       let status = 200, target = file;
