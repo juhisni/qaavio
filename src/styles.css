@@ -224,6 +224,31 @@ html { scroll-padding-top: 144px; }
 .landing-cta .link-label { border-bottom: 2px solid var(--color-lavender); padding-block: 8px; }
 .landing-intro a:hover { color: var(--color-lavender); }
 .landing-intro :focus-visible { outline-color: var(--color-lavender); }
+.consultant-intro { display: grid; grid-template-columns: clamp(96px, 28vw, 112px) minmax(0, 1fr); gap: 24px 20px; align-items: center; margin-top: 24px; }
+.consultant-intro .eyebrow, .consultant-intro .landing-description { margin-top: 0; }
+.landing-intro.consultant-surface { padding-bottom: 36px; }
+.consultant-intro .landing-heading { grid-column: 2; grid-row: 1; }
+.consultant-intro .landing-heading h1 { margin-top: 12px; font-size: clamp(28px, 7.2vw, 34px); }
+.consultant-intro .landing-summary { grid-column: 1 / -1; }
+.profile-link { margin-top: 8px; }
+.profile-link .text-link { min-height: 44px; color: var(--color-dark-muted); }
+.profile-link .text-link:hover { color: var(--color-lavender); }
+.profile-link .link-label { text-decoration: underline; text-underline-offset: 4px; }
+.consultant-photo { grid-column: 1; grid-row: 1; min-width: 0; overflow: hidden; border-radius: 6px; }
+.consultant-portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; }
+.about-portrait { width: 200px; max-width: 100%; margin-top: 28px; border-radius: 6px; }
+@media (min-width: 600px) {
+  .consultant-intro { grid-template-columns: 200px minmax(0, 1fr); gap: 20px 40px; margin-top: 28px; }
+  .consultant-intro .landing-heading { align-self: end; }
+  .consultant-intro .landing-heading h1 { margin-top: 16px; font-size: clamp(32px, 4.5vw, 56px); }
+  .consultant-intro .landing-summary { grid-column: 2; grid-row: 2; align-self: start; }
+  .consultant-photo { grid-row: 1 / span 2; }
+  .landing-intro.consultant-surface { padding-bottom: 48px; }
+}
+@media (min-width: 900px) {
+  .consultant-intro { grid-template-columns: 320px minmax(0, 1fr); column-gap: 64px; margin-top: 32px; }
+  .about-portrait { width: 220px; }
+}
 .landing-body, .contact-page > .container.section { padding-top: 48px; }
 .breadcrumbs { font-size: 13px; color: var(--color-dark-muted); }
 .breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; list-style: none; padding: 0; margin: 0; gap: 4px 12px; }

@@ -16,12 +16,15 @@ for (const language of ['fi', 'en'] as const) {
     await expect(page.locator('.language-switch a[aria-current="page"]')).toHaveText(language.toUpperCase());
     await expect(page.locator('header nav a[aria-current="page"]')).toHaveText(labels[language].home);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    for (const image of await page.locator('img').all()) expect(await image.evaluate(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0)).toBe(true);
+    for (const image of await page.locator('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0)).toBe(true);
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     // Measure final colors, not transient opacity during scroll-triggered entrances.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(accessibility.violations).toEqual([]);
-    await page.goto(path);
     await page.screenshot({ path: testInfo.outputPath(`${language}-${testInfo.project.name}.png`), fullPage: true, animations: 'disabled' });
     await page.keyboard.press('Tab');
     await expect(page.locator('.skip-link')).toBeFocused();
@@ -90,6 +93,12 @@ for (const route of allRoutes.filter(route => route.page !== 'home')) {
     const active = page.locator('header nav a[aria-current]');
     await expect(active).toHaveText(route.page === 'contact' ? labels[route.language].contact : route.page === 'consultant' ? labels[route.language].consultant : labels[route.language].services);
     await expect(active).toHaveAttribute('aria-current', route.page === 'services' || route.page === 'consultant' || route.page === 'contact' ? 'page' : 'location');
+    if (route.page === 'consultant') {
+      const portrait = page.getByRole('img', { name: 'Juha-Matti Niiranen', exact: true });
+      await expect(portrait).toBeVisible();
+      await expect(portrait).toHaveJSProperty('complete', true);
+      expect(await portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.keyboard.press('Tab');
     await expect(page.locator('.skip-link')).toBeFocused();
