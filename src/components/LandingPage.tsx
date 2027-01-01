@@ -40,7 +40,7 @@ export default function LandingPage({ language, page }: { language: Language; pa
         {page === 'consultant' && <div className="consultant-photo"><img className="consultant-portrait" src="/images/juha-matti-niiranen-480.webp" srcSet="/images/juha-matti-niiranen-480.webp 480w, /images/juha-matti-niiranen-960.webp 960w" sizes="(min-width: 900px) 320px, (min-width: 600px) 200px, 112px" width="960" height="960" alt={company.person} fetchPriority="high" decoding="async" /></div>}
         <div className="landing-summary"><p className="landing-description">{copy.introduction}</p>
           <a className="text-link landing-cta" href={pagePaths.contact[language]}><span className="link-label">{content[language].hero.primary}</span><span aria-hidden="true">→</span></a>
-          {page === 'consultant' && <p className="profile-link"><a className="text-link" href={company.linkedinUrl}><span className="link-label">LinkedIn</span><span aria-hidden="true">↗</span></a></p>}
+          {page === 'consultant' && <p className="profile-link"><a className="text-link" href={company.linkedinUrl} target="_blank" rel="noopener noreferrer"><span className="link-label">LinkedIn</span><span aria-hidden="true">↗</span></a></p>}
         </div>
       </div>
     </div></div>

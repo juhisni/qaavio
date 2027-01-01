@@ -8,6 +8,6 @@ export default function Footer({ copy, year, language }: { copy: SiteContent['fo
     <p>{copy.businessId}: {company.businessId || copy.pending}</p>
     <p>{copy.domicile}: {company.domicile || copy.pending}</p>
     <p>{copy.location}</p>
-    <a className="footer-link" href={company.companyLinkedinUrl}>{labels[language].companyLinkedin}</a>
+    <a className="footer-link" href={company.companyLinkedinUrl} target="_blank" rel="noopener noreferrer">{labels[language].companyLinkedin}</a>
   </footer>;
 }
